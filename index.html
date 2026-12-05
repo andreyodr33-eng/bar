@@ -1178,7 +1178,19 @@ document.getElementById("closeRegistration")
     .style.display = "none";
 
 });
+// Открытие QR-окна
 
+document.getElementById("showQrBtn")
+.addEventListener("click", function() {
+  document.getElementById("qrModal").style.display = "flex";
+});
+
+// Закрытие QR-окна
+
+document.getElementById("closeQr")
+.addEventListener("click", function() {
+  document.getElementById("qrModal").style.display = "none";
+});
 </script>  
 </body>
 </html>
