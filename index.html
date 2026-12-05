@@ -1199,7 +1199,29 @@ document.getElementById("closeQr")
 .addEventListener("click", function() {
   document.getElementById("qrModal").style.display = "none";
 });
+// Создание QR-кода клиента
+function showCustomerQR(customerID) {
 
+  const qrDisplay = document.getElementById("qrDisplay");
+
+  qrDisplay.innerHTML = "";
+
+  const url =
+    "https://andreyodr33-eng.github.io/bar/customer.html?id="
+    + encodeURIComponent(customerID);
+
+  const qr = qrcode(0, "M");
+
+  qr.addData(url);
+  qr.make();
+
+  const qrImage = new Image();
+
+  qrImage.src = qr.createDataURL(6, 4);
+
+  qrDisplay.appendChild(qrImage);
+
+}
 // Регистрация клиента через Google Apps Script
 document.getElementById("registerBtn")
 .addEventListener("click", async function() {
