@@ -390,6 +390,39 @@ z-index:999;
   Close
 </button>
   </div>
+<!-- QR CODE WINDOW -->
+  <div id="qrModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    z-index:10001;
+    justify-content:center;
+    align-items:center;
+  "> 
+    <div style="
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      width:90%;
+      max-width:320px;
+      text-align:center;
+   ">   
+    <h5>My QR Code</h5>
+
+<div id="qrDisplay" style="
+  width:220px;
+  height:220px;
+  margin:20px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+"></div>
+
+<button id="closeQr"
+  class="btn btn-light w-100">
+  Close
+</button>
 </aside>
 
 </div> <!-- конец layout-wrap -->
