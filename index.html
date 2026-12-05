@@ -1091,6 +1091,29 @@ if ("serviceWorker" in navigator) {
 }
 
 </script>
+<script>
+
+// Открытие формы регистрации
+
+document.getElementById("registrationBtn")
+.addEventListener("click", function() {
+
+  document.getElementById("registrationModal")
+    .style.display = "flex";
+
+});
+
+// Закрытие формы
+
+document.getElementById("closeRegistration")
+.addEventListener("click", function() {
+
+  document.getElementById("registrationModal")
+    .style.display = "none";
+
+});
+
+</script>  
 </body>
 </html>
 
