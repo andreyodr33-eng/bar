@@ -1163,38 +1163,90 @@ if ("serviceWorker" in navigator) {
 <script>
 
 // Открытие формы регистрации
-
 document.getElementById("registrationBtn")
 .addEventListener("click", function() {
-
   document.getElementById("registrationModal")
     .style.display = "flex";
-
 });
 
 // Закрытие формы
-
 document.getElementById("closeRegistration")
 .addEventListener("click", function() {
-
   document.getElementById("registrationModal")
     .style.display = "none";
-
 });
-// Открытие QR-окна
 
+// Открытие QR-окна
 document.getElementById("showQrBtn")
 .addEventListener("click", function() {
   document.getElementById("qrModal").style.display = "flex";
 });
 
 // Закрытие QR-окна
-
 document.getElementById("closeQr")
 .addEventListener("click", function() {
   document.getElementById("qrModal").style.display = "none";
 });
-</script>  
+
+// Регистрация клиента через Google Apps Script
+document.getElementById("registerBtn")
+.addEventListener("click", async function() {
+
+  const name = document.getElementById("regName").value.trim();
+  const phone = document.getElementById("regPhone").value.trim();
+
+  if (!name || !phone) {
+    alert("Введите имя и номер телефона");
+    return;
+  }
+
+  const button = this;
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbzyXfYXzSU4eEvNi0s3Jxv0wlGge1DHIMUCk5k203pzN1aOasdpY5AhsM7tkkyZa09l/exec",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          name: name,
+          phone: phone
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.error || "Registration failed");
+    }
+
+    localStorage.setItem("customerID", result.id);
+
+    alert(
+      result.existing
+        ? "Welcome back, " + result.name
+        : "Registration successful, " + result.name
+    );
+
+    document.getElementById("registrationModal").style.display = "none";
+
+  } catch (error) {
+
+    alert("Registration error: " + error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Register";
+
+  }
+
+});
+
+</script> 
 </body>
 </html>
 
