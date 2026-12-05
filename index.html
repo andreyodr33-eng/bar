@@ -1258,7 +1258,7 @@ document.getElementById("registerBtn")
     }
 
     localStorage.setItem("customerID", result.id);
-
+     showCustomerQR(result.id);
     alert(
       result.existing
         ? "Welcome back, " + result.name
