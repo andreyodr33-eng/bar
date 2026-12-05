@@ -1177,9 +1177,21 @@ document.getElementById("closeRegistration")
 });
 
 // Открытие QR-окна
+
 document.getElementById("showQrBtn")
 .addEventListener("click", function() {
+
+  const customerID = localStorage.getItem("customerID");
+
+  if (!customerID) {
+    alert("Please register first");
+    return;
+  }
+
+  showCustomerQR(customerID);
+
   document.getElementById("qrModal").style.display = "flex";
+
 });
 
 // Закрытие QR-окна
