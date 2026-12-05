@@ -10,7 +10,8 @@ const APP_FILES = [
 "./icon-192.png",
 "./icon-180.png",
 "./icon-32.png",
-"./sex.png"
+"./sex.png",
+"./qrcode.min.js"  
 ];
 
 // =====================================
