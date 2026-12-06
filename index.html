@@ -1169,15 +1169,18 @@ function showCustomerQR(id) {
 
   const qrDisplay = document.getElementById("qrDisplay");
 
-  // Очищаем предыдущий QR-код
   qrDisplay.innerHTML = "";
 
-  // Создаём новый QR-код
+  const url =
+    "https://andreyodr33-eng.github.io/bar/customer.html?id="
+    + encodeURIComponent(id);
+
   new QRCode(qrDisplay, {
-    text: id,
+    text: url,
     width: 220,
     height: 220
   });
+}
 
   // Показываем окно
   document.getElementById("qrModal").style.display = "flex";
