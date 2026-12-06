@@ -1315,28 +1315,7 @@ document.getElementById("registerBtn")
 });
 
 </script>
-<script>
-
-// Генерация QR-кода клиента
-
-function generateCustomerQR(customerId) {
-
-  const qrDisplay = document.getElementById("qrDisplay");
-
-  qrDisplay.innerHTML = "";
-
-  new QRCode(qrDisplay, {
-    text: customerId,
-    width: 220,
-    height: 220,
-    colorDark: "#000000",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-
-}
-
-</script>  
+  
 </body>
 </html>
 
