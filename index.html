@@ -1290,6 +1290,8 @@ document.getElementById("registerBtn")
 
     localStorage.setItem("customerID", result.id);
      showCustomerQR(result.id);
+    document.getElementById("qrModal").style.display = "flex";
+    
     alert(
       result.existing
         ? "Welcome back, " + result.name
