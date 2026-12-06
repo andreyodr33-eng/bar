@@ -1180,49 +1180,9 @@ document.getElementById("closeRegistration")
 });
 
 // Открытие QR-окна
-
 document.getElementById("showQrBtn")
-.addEventListener("click", async function() {
-
-const customerID = localStorage.getItem("customerID");
-
-if (!customerID) {
-alert("Please register first");
-return;
-}
-
-try {
-
-const response = await fetch(
-  "https://script.google.com/macros/s/AKfycbzyXfYXzSU4eEvNi0s3Jxv0wlGge1DHIMUCk5k203pzN1aOasdpY5AhsM7tkkyZa09l/exec",
-  {
-    method: "POST",
-    body: JSON.stringify({
-      action: "checkCustomer",
-      customerID: customerID
-    })
-  }
-);
-
-const result = await response.json();
-
-if (!result.exists) {
-
-  localStorage.removeItem("customerID");
-
-  alert("Your registration was not found. Please register again.");
-  return;
-
-}
-
-showCustomerQR(customerID);
-
-document.getElementById("qrModal").style.display = "flex";
-} catch (error) {
-
-alert("Connection error. Please try again.");
-}
-
+.addEventListener("click", function() {
+  document.getElementById("qrModal").style.display = "flex";
 });
 
 // Закрытие QR-окна
@@ -1230,29 +1190,7 @@ document.getElementById("closeQr")
 .addEventListener("click", function() {
   document.getElementById("qrModal").style.display = "none";
 });
-// Создание QR-кода клиента
-function showCustomerQR(customerID) {
 
-  const qrDisplay = document.getElementById("qrDisplay");
-
-  qrDisplay.innerHTML = "";
-
-  const url =
-    "https://andreyodr33-eng.github.io/bar/customer.html?id="
-    + encodeURIComponent(customerID);
-
-  const qr = qrcode(0, "M");
-
-  qr.addData(url);
-  qr.make();
-
-  const qrImage = new Image();
-
-  qrImage.src = qr.createDataURL(6, 4);
-
-  qrDisplay.appendChild(qrImage);
-
-}
 // Регистрация клиента через Google Apps Script
 document.getElementById("registerBtn")
 .addEventListener("click", async function() {
@@ -1276,7 +1214,6 @@ document.getElementById("registerBtn")
       {
         method: "POST",
         body: JSON.stringify({
-          action: "registerCustomer",
           name: name,
           phone: phone
         })
@@ -1290,9 +1227,7 @@ document.getElementById("registerBtn")
     }
 
     localStorage.setItem("customerID", result.id);
-     showCustomerQR(result.id);
-    document.getElementById("qrModal").style.display = "flex";
-    
+
     alert(
       result.existing
         ? "Welcome back, " + result.name
@@ -1315,7 +1250,6 @@ document.getElementById("registerBtn")
 });
 
 </script>
-  
 </body>
 </html>
 
