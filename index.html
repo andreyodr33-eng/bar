@@ -1164,7 +1164,24 @@ if ("serviceWorker" in navigator) {
 
 </script>
 <script>
+// Создание QR-кода клиента
+function showCustomerQR(id) {
 
+  const qrDisplay = document.getElementById("qrDisplay");
+
+  // Очищаем предыдущий QR-код
+  qrDisplay.innerHTML = "";
+
+  // Создаём новый QR-код
+  new QRCode(qrDisplay, {
+    text: id,
+    width: 220,
+    height: 220
+  });
+
+  // Показываем окно
+  document.getElementById("qrModal").style.display = "flex";
+}
 // Открытие формы регистрации
 document.getElementById("registrationBtn")
 .addEventListener("click", function() {
