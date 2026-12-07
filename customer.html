@@ -131,7 +131,73 @@ const params = new URLSearchParams(window.location.search);
 const customerID = params.get("id");
 
 document.getElementById("checkBtn")
-.addEventListener("click", function() {
+.addEventListener("click", async function() {
+
+const button = this;
+
+const password = document
+    .getElementById("waiterPassword")
+    .value.trim();
+
+if (!customerID) {
+    alert("Customer ID not found");
+    return;
+}
+
+if (!password) {
+    alert("Enter access code");
+    return;
+}
+
+button.disabled = true;
+button.textContent = "Please wait...";
+
+try {
+
+    const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbzyXfYXzSU4eEvNi0s3Jxv0wlGge1DHIMUCk5k203pzN1aOasdpY5AhsM7tkkyZa09l/exec",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                action: "getCustomerForWaiter",
+                customerID: customerID,
+                password: password
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!result.success) {
+        alert(result.message);
+        return;
+    }
+
+    document.getElementById("customerName").textContent =
+        result.name;
+
+    document.getElementById("registrationDate").textContent =
+        new Date(result.registrationDate).toLocaleDateString();
+
+    document.getElementById("customerInfo").style.display = "block";
+
+    document.getElementById("message").style.display = "none";
+
+    document.getElementById("waiterPassword").style.display = "none";
+
+    button.style.display = "none";
+
+} catch (error) {
+
+    alert("Connection error. Please try again.");
+
+} finally {
+
+    button.disabled = false;
+    button.textContent = "Continue";
+
+}
+});
 
     const password = document
         .getElementById("waiterPassword")
