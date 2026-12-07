@@ -1228,8 +1228,8 @@ document.getElementById("registerBtn")
 
   const name = document.getElementById("regName").value.trim();
   const phone = document.getElementById("regPhone").value.trim();
-  if (!/^\+[1-9]\d{12}$/.test(phone)) {
-  alert("Введите номер в международном формате, начиная с +");
+  if (!/^\+[1-9]\d{11}$/.test(phone)) {
+  alert("Введите номер в международном формате: + и 12 цифр");
   return;
 }
   if (!name || !phone) {
