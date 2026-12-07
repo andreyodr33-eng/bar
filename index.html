@@ -1228,7 +1228,7 @@ document.getElementById("registerBtn")
 
   const name = document.getElementById("regName").value.trim();
   const phone = document.getElementById("regPhone").value.trim();
-  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+  if (!/^\+[1-9]\d{12}$/.test(phone)) {
   alert("Введите номер в международном формате, начиная с +");
   return;
 }
