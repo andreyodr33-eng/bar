@@ -1176,15 +1176,21 @@ function showCustomerQR(id) {
     "https://andreyodr33-eng.github.io/bar/customer.html?id="
     + encodeURIComponent(id);
 
-  new QRCode(qrDisplay, {
-    text: url,
-    width: 220,
-    height: 220
-  });
+  const qr = qrcode(0, "M");
+
+  qr.addData(url);
+  qr.make();
+
+  const qrImage = new Image();
+
+  qrImage.src = qr.createDataURL(6, 4);
+
+  qrDisplay.appendChild(qrImage);
+}
 
  // Показываем окно
-  document.getElementById("qrModal").style.display = "flex";
-}
+ // document.getElementById("qrModal").style.display = "flex";
+//}
 // Открытие формы регистрации
 document.getElementById("registrationBtn")
 .addEventListener("click", function() {
