@@ -373,13 +373,16 @@ z-index:999;
   class="form-control mb-3"
   placeholder="Your name"
 >
-
 <input
   type="tel"
   id="regPhone"
   class="form-control mb-3"
-  placeholder="Phone number(e.g. +380 95 215 3192)"
+  placeholder="+380952153192"
+  pattern="\+[1-9][0-9]{7,14}"
+  title="Enter phone number in international format, starting with +"
+  required
 >
+
 
 <button
   id="registerBtn"
