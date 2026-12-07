@@ -177,7 +177,7 @@ document.getElementById("checkBtn")
             result.name;
 
         document.getElementById("registrationDate").textContent =
-            new Date(result.registrationDate).toLocaleDateString();
+        result.registrationDate || "—";
 
         document.getElementById("customerInfo").style.display = "block";
 
