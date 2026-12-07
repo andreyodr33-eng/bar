@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Information</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#container {
+    width: 100%;
+    max-width: 400px;
+    background: #111;
+    padding: 25px;
+    border: 2px solid #00ff99;
+    border-radius: 15px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+h2 {
+    color: #00ff99;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    box-sizing: border-box;
+    font-size: 17px;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #00ff99;
+    background: #000;
+    color: #00ff99;
+    cursor: pointer;
+}
+
+#customerInfo {
+    display: none;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.info-row {
+    margin: 15px 0;
+    font-size: 17px;
+}
+
+.info-label {
+    color: #00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+    <h2>Access code</h2>
+
+    <p id="message">Enter access code</p>
+
+    <input
+        type="password"
+        id="waiterPassword"
+        placeholder="Access code"
+    >
+
+    <button id="checkBtn">
+        Continue
+    </button>
+
+    <div id="customerInfo">
+
+        <h2>Customer Information</h2>
+
+        <div class="info-row">
+            <span class="info-label">Name:</span>
+            <span id="customerName"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Registration date:</span>
+            <span id="registrationDate"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Visits:</span>
+            <span id="visits"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Discount:</span>
+            <span id="discount"></span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const customerID = params.get("id");
+
+document.getElementById("checkBtn")
+.addEventListener("click", function() {
+
+    const password = document
+        .getElementById("waiterPassword")
+        .value.trim();
+
+    if (!customerID) {
+        alert("Customer ID not found");
+        return;
+    }
+
+    if (!password) {
+        alert("Enter waiter password");
+        return;
+    }
+
+    // Server connection will be added next.
+
+});
+
+</script>
+
+</body>
+</html>
+
+
