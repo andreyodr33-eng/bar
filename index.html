@@ -1202,7 +1202,9 @@ document.getElementById("closeRegistration")
 // Открытие QR-окна
 document.getElementById("showQrBtn")
 .addEventListener("click", function() {
-  document.getElementById("qrModal").style.display = "flex";
+  const customerID = localStorage.getItem("customerID");
+  showCustomerQR(customerID);
+ // document.getElementById("qrModal").style.display = "flex";
 });
 
 // Закрытие QR-окна
@@ -1247,7 +1249,7 @@ document.getElementById("registerBtn")
     }
 
     localStorage.setItem("customerID", result.id);
-
+     showCustomerQR(result.id);
     alert(
       result.existing
         ? "Welcome back, " + result.name
