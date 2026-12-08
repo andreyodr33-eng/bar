@@ -118,6 +118,9 @@ button {
         <div class="info-row">
             <span class="info-label">Discount:</span>
             <span id="discount"></span>
+            <button id="addVisitBtn" type="button">
+                Visit
+            </button>
         </div>
 
     </div>
@@ -193,6 +196,53 @@ document.getElementById("checkBtn")
         document.getElementById("waiterPassword").style.display = "none";
 
         button.style.display = "none";
+        const visitButton = document.getElementById("addVisitBtn");
+
+        visitButton.addEventListener("click", async function() {
+
+                  visitButton.disabled = true;
+                  visitButton.textContent = "Please wait...";
+
+try {
+
+    const visitResponse = await fetch(
+        "https://script.google.com/macros/s/AKfycbx3ZswLioPFIREL8RARivGsojm8X4VA18njueBLKO_6BO1Xwns-mJb0EVnjWvOZ6_V0/exec",
+        {
+            method: "POST",
+            body: JSON.stringify({
+                action: "addVisit",
+                customerID: customerID,
+                password: password
+            })
+        }
+    );
+
+    const visitResult = await visitResponse.json();
+
+    if (!visitResult.success) {
+        alert(visitResult.message);
+        return;
+    }
+
+    document.getElementById("visits").textContent =
+        visitResult.visits ?? 0;
+
+    document.getElementById("discount").textContent =
+        (visitResult.discount ?? 0) + "%";
+
+    alert("Visit added");
+
+} catch (error) {
+
+    alert("Connection error. Please try again.");
+
+} finally {
+
+    visitButton.disabled = false;
+    visitButton.textContent = "Visit";
+
+}
+});
 
     } catch (error) {
 
