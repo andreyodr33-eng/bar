@@ -179,7 +179,13 @@ document.getElementById("checkBtn")
 
         document.getElementById("registrationDate").textContent =
         result.registrationDate || "—";
+        
+        document.getElementById("visits").textContent =
+              result.visits ?? 0;
 
+        document.getElementById("discount").textContent =
+              (result.discount ?? 0) + "%";
+        
         document.getElementById("customerInfo").style.display = "block";
 
         document.getElementById("message").style.display = "none";
