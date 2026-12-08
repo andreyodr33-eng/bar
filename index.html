@@ -1242,10 +1242,11 @@ document.getElementById("registerBtn")
 
     const response = await fetch(
        "https://script.google.com/macros/s/AKfycbx3ZswLioPFIREL8RARivGsojm8X4VA18njueBLKO_6BO1Xwns-mJb0EVnjWvOZ6_V0/exec",
-     // "https://script.google.com/macros/s/AKfycbzyXfYXzSU4eEvNi0s3Jxv0wlGge1DHIMUCk5k203pzN1aOasdpY5AhsM7tkkyZa09l/exec",
+     
       {
         method: "POST",
         body: JSON.stringify({
+          action: "registerCustomer",
           name: name,
           phone: phone
         })
