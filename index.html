@@ -652,7 +652,9 @@ initFilters();
 fetch(sheetUrl)
 .then(res => res.json())
 .then(menu => {
-
+if (!Array.isArray(menu) || menu.length === 0) {
+  throw new Error("Некорректные данные меню");
+}  
 menuData = menu;
 window.menuData = menu;
 
