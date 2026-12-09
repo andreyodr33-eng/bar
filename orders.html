@@ -28,10 +28,15 @@
 <script>
   const pass = prompt("Enter admin password:");
 
-  if (pass !== "19631963") {
-    document.body.innerHTML = "<h2>Access denied</h2>";
-    document.close();
-    window.stop();
+  if (pass !== "67890") {
+    document.body.innerHTML = `
+      <h2>Access denied</h2>
+      <button onclick="location.href='/bar/'">
+        Вернуться
+      </button>
+    `;
+
+    throw new Error("Access denied");
   }
 </script>
 
