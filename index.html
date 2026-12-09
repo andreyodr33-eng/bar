@@ -640,21 +640,47 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const sheetUrl =
   'https://opensheet.elk.sh/1PAi1zXz-S8jXxkUJHSeR22rrm6eyjjIkks_kyZ0vSgY/PizzaMenu';
+  
+// Сразу показываем резервное меню
+menuData = backupMenu;
+window.menuData = backupMenu;
 
-  fetch(sheetUrl)
-    .then(res => res.json())
-    .then(menu => {
+renderMenu(menuData);
+initFilters();
 
-      menuData = menu;
-      window.menuData = menu;
+// Параллельно загружаем актуальное меню
+fetch(sheetUrl)
+.then(res => res.json())
+.then(menu => {
 
-      console.log("menuData:", menuData);
+menuData = menu;
+window.menuData = menu;
 
-      renderMenu(menuData);
-      initFilters();
+console.log("menuData:", menuData);
 
-    })
-    .catch(err => {
+// Заменяем резервное меню актуальным
+renderMenu(menuData);
+})
+.catch(err => {
+
+console.warn(
+  "Google Sheets недоступны, используется резервное меню"
+);
+});
+ // fetch(sheetUrl)
+  //  .then(res => res.json())
+  //  .then(menu => {
+
+    //  menuData = menu;
+   //   window.menuData = menu;
+
+     // console.log("menuData:", menuData);
+
+     // renderMenu(menuData);
+     // initFilters();
+
+   // })
+  //  .catch(err => {
 
       console.warn("Google Sheets недоступны, используется резервное меню");
 
