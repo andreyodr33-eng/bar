@@ -28,12 +28,10 @@
 <script>
   const pass = prompt("Enter admin password:");
 
-  console.log("Введённый пароль:", JSON.stringify(pass));
-
   if (pass !== "19631963") {
-    alert("Access denied");
     document.body.innerHTML = "<h2>Access denied</h2>";
-    throw new Error("Access denied");
+    document.close();
+    window.stop();
   }
 </script>
 
