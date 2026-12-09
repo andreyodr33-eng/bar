@@ -29,16 +29,21 @@
   const pass = prompt("Enter admin password:");
 
   if (pass !== "19631963") {
-    document.body.innerHTML = `
-      <h2>Access denied</h2>
-      <button onclick="location.href='/bar/'">
-        Вернуться
-      </button>
-    `;
-
-    throw new Error("Access denied");
+    document.open();
+    document.write(`
+      <!DOCTYPE html>
+      <html>
+      <body>
+        <h2>Access denied</h2>
+        <button onclick="location.href='/bar/'">
+          Вернуться
+        </button>
+      </body>
+      </html>
+    `);
+    document.close();
   }
-</script>
+</script>  
 
 
 <h2>Orders</h2>
