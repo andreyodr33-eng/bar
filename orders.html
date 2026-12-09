@@ -28,7 +28,7 @@
 <script>
   const pass = prompt("Enter admin password:");
 
-  if (pass !== "12345") {
+  if (pass !== "19631963") {
     document.body.innerHTML = "<h2>Access denied</h2>";
     throw new Error("Access denied");
   }
@@ -138,7 +138,7 @@ function sortTable(field) {
 // 🌐 Загрузка данных
 fetch("https://my-worker.andreyodr33.workers.dev/get-orders", {
   headers: {
-    "Authorization": "Bearer 12345"
+    "Authorization": "Bearer 19631963"
   }
 })
 .then(r => r.json())
@@ -192,7 +192,7 @@ function clearOrders() {
   fetch("https://my-worker.andreyodr33.workers.dev/clear-orders", {
     method: "POST",
     headers: {
-      "Authorization": "Bearer 12345"
+      "Authorization": "Bearer 19631963"
     }
   })
   .then(() => {
