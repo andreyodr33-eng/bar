@@ -506,7 +506,7 @@ checkboxes.forEach(cb => {
 
   cb.checked = label.includes(orderType);
 });
-  updateCartVisibility();
+  document.getElementById("cartBox").style.display = "block";
 }
 
 // Добавляем выбранное блюдо
