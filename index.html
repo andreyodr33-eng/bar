@@ -491,27 +491,50 @@ const checkboxes = document.querySelectorAll(
 '.options input[type="checkbox"]'
 );
 
-let orderType = getOrderType();
+let selectedCheckbox = Array.from(checkboxes)
+.find(cb => cb.checked);
 
-// Автоматический выбор при нажатии Order
-if (!orderType) {
+// Если способ обслуживания не выбран
+if (!selectedCheckbox) {
 
-orderType = window.tableNumber &&
-            window.tableNumber !== 'Not specified'
-  ? 'Dine-in'
-  : 'Takeaway';
+const defaultType =
+  window.tableNumber &&
+  window.tableNumber !== 'Not specified'
+    ? 'Dine-in'
+    : 'Takeaway';
 
-checkboxes.forEach(cb => {
-  const label = cb.parentElement.textContent.trim();
+selectedCheckbox = Array.from(checkboxes)
+  .find(cb =>
+    cb.parentElement.textContent.includes(defaultType)
+  );
 
-  cb.checked = label.includes(orderType);
-});
-  
-  document.getElementById("cartBox").style.display = "block";
+if (selectedCheckbox) {
+  selectedCheckbox.checked = true;
+}
 }
 
-// Добавляем выбранное блюдо
+if (!selectedCheckbox) return;
+
+const orderType =
+selectedCheckbox.parentElement.textContent.trim();
+
+// Добавляем блюдо
 addToCart(name, price, orderType);
+
+// Настраиваем контактные поля
+const delivery = orderType.includes('Delivery');
+
+document.getElementById('custName').style.display =
+delivery ? 'block' : 'none';
+
+document.getElementById('custPhone').style.display =
+delivery ? 'block' : 'none';
+
+document.getElementById('custAddr').style.display =
+delivery ? 'block' : 'none';
+
+// Показываем корзину
+document.getElementById('cartBox').style.display = 'block';
 }
 
 </script>
