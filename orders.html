@@ -54,18 +54,13 @@
   const pass = prompt("Enter admin password:");
 
   if (pass !== "19631963") {
-    document.open();
-    document.write(`
-      <!DOCTYPE html>
-      <html>
-      <body>
-        <h2>Access denied</h2>
+   document.body.innerHTML = `
+   <div class="access-denied">
+     <h2>Access denied</h2>
         <button onclick="location.href='/bar/'">
           Вернуться
         </button>
-      </body>
-      </html>
-    `);
+    `;
     document.close();
     window.stop();
   }
