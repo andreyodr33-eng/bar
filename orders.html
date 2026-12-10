@@ -33,7 +33,7 @@
   z-index: 2000;
 }
 
-.access-denied h2 {
+.access-denied h1 {
   font-size: 36px;
   color: red;
   margin-bottom: 35px;
@@ -56,7 +56,7 @@
   if (pass !== "19631963") {
    document.body.innerHTML = `
    <div class="access-denied">
-     <h2>Access denied</h2>
+     <h1>INCORRECT PASSWORD</h1>
         <button onclick="location.href='/bar/'">
           Вернуться
         </button>
