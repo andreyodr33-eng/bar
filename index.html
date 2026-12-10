@@ -1196,7 +1196,7 @@ if ("serviceWorker" in navigator) {
 function showCustomerQR(id) {
  
 
-  if (!id  id === "null"  id === "undefined") {
+  if (!id || id === "null" || id === "undefined") {
     alert("Please register to restore your QR code.");
     return;
   }
