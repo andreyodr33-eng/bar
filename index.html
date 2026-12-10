@@ -665,22 +665,7 @@ renderMenu(menuData);
 })
 .catch(err => {
 
- // fetch(sheetUrl)
-  //  .then(res => res.json())
-  //  .then(menu => {
-
-    //  menuData = menu;
-   //   window.menuData = menu;
-
-     // console.log("menuData:", menuData);
-
-     // renderMenu(menuData);
-     // initFilters();
-
-   // })
-  //  .catch(err => {
-
-      console.warn("Google Sheets недоступны, используется резервное меню");
+  console.warn("Google Sheets недоступны, используется резервное меню");
 
       menuData = backupMenu;
       window.menuData = backupMenu;
