@@ -487,16 +487,30 @@ if (this.checked) {
 
 function sendOrder(name, price) {
 
-  const orderType = getOrderType();
+let orderType = getOrderType();
 
-  if (!orderType) {
-    alert("Please select a service option");
-    return;
-  }
+// Если способ обслуживания ещё не выбран
+if (!orderType) {
 
-  // Всегда добавляем в корзину
-  addToCart(name, price, orderType);
- }
+orderType = window.tableNumber &&
+            window.tableNumber !== 'Not specified'
+  ? 'Dine-in'
+  : 'Takeaway';
+
+// Устанавливаем нужную галочку
+const checkboxes = document.querySelectorAll(
+  '.options input[type="checkbox"]'
+);
+
+checkboxes.forEach(cb => {
+  const label = cb.nextSibling.textContent.trim();
+  cb.checked = label === orderType;
+});
+}
+
+// Добавляем только выбранное блюдо
+addToCart(name, price, orderType);
+}
 
 </script>
 <script>
