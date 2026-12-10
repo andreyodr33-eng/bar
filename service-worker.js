@@ -1,4 +1,4 @@
-const CACHE_NAME = "bar-pwa-v8";
+const CACHE_NAME = "bar-pwa-v9";
 
 // Основные файлы приложения
 const APP_FILES = [
