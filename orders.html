@@ -59,7 +59,7 @@
 <script>
   const pass = prompt("Enter admin password:");
 
-  if (pass !== "19631963") {
+  if (pass !== "12345") {
    document.body.innerHTML = `
    <div class="access-denied">
      <h1>INCORRECT PASSWORD</h1>
@@ -176,7 +176,7 @@ function sortTable(field) {
 // 🌐 Загрузка данных
 fetch("https://my-worker.andreyodr33.workers.dev/get-orders", {
   headers: {
-    "Authorization": "Bearer 19631963"
+    "Authorization": "Bearer 12345"
   }
 })
 .then(r => r.json())
@@ -230,7 +230,7 @@ function clearOrders() {
   fetch("https://my-worker.andreyodr33.workers.dev/clear-orders", {
     method: "POST",
     headers: {
-      "Authorization": "Bearer 19631963"
+      "Authorization": "Bearer 12345"
     }
   })
   .then(() => {
