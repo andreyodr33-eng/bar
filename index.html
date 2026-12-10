@@ -506,6 +506,11 @@ checkboxes.forEach(cb => {
 
   cb.checked = label.includes(orderType);
 });
+const selectedCheckbox = Array.from(checkboxes).find(cb => cb.checked);
+
+if (selectedCheckbox) {
+  selectedCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
+}  
   document.getElementById("cartBox").style.display = "block";
 }
 
