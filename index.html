@@ -1237,13 +1237,27 @@ document.getElementById("closeRegistration")
 });
 
 // Открытие QR-окна
+//document.getElementById("showQrBtn")
+//.addEventListener("click", function() {
+ // const customerID = localStorage.getItem("customerID");
+ // showCustomerQR(customerID);
+ // document.getElementById("qrModal").style.display = "flex";
+//});
 document.getElementById("showQrBtn")
 .addEventListener("click", function() {
+
   const customerID = localStorage.getItem("customerID");
+
+  if (!customerID || customerID === "null") {
+    document.getElementById("registrationModal")
+      .style.display = "flex";
+    return;
+  }
+
   showCustomerQR(customerID);
+
   document.getElementById("qrModal").style.display = "flex";
 });
-
 // Закрытие QR-окна
 document.getElementById("closeQr")
 .addEventListener("click", function() {
