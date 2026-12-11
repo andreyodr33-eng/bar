@@ -69,8 +69,24 @@ await self.clients.claim();
 self.addEventListener("fetch", event => {
 
 const request = event.request;
+const url = new URL(request.url);
 
 if (request.method !== "GET") return;
+
+// orders.html всегда загружаем из сети
+if (
+  url.origin === self.location.origin &&
+  url.pathname.endsWith("/orders.html")
+) {
+  event.respondWith(fetch(request, { cache: "no-store" }));
+  return;
+}
+
+// Запросы к Cloudflare Worker не кэшируем
+if (url.hostname === "my-worker.andreyodr33.workers.dev") {
+  event.respondWith(fetch(request, { cache: "no-store" }));
+  return;
+}
 
 event.respondWith((async () => {
 
