@@ -4,7 +4,6 @@ const CACHE_NAME = "bar-pwa-v9";
 const APP_FILES = [
 "./",
 "./index.html",
-"./orders.html",
 "./manifest.json",
 "./icon-512.png",
 "./icon-192.png",
