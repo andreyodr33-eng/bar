@@ -715,6 +715,7 @@ initFilters();
     // ===== РЕНДЕР МЕНЮ =====
 
   function renderMenu(menu) {
+alert("renderMenu запущена");    
 console.log("BASE URL:", document.baseURI);
 console.log("IMAGE URL:", new URL(menu[6].img, document.baseURI).href);
     menuContainer.innerHTML = '';
