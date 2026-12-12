@@ -688,30 +688,30 @@ renderMenu(menuData);
 initFilters();
 
 // Параллельно загружаем актуальное меню
-fetch(sheetUrl)
-.then(res => res.json())
-.then(menu => {
-if (!Array.isArray(menu) || menu.length === 0) {
-  throw new Error("Некорректные данные меню");
-}  
-menuData = menu;
-window.menuData = menu;
+//fetch(sheetUrl)
+//.then(res => res.json())
+//.then(menu => {
+//if (!Array.isArray(menu) || menu.length === 0) {
+//  throw new Error("Некорректные данные меню");
+//}  
+//menuData = menu;
+//window.menuData = menu;
 
-console.log("menuData:", menuData);
+//console.log("menuData:", menuData);
 
 // Заменяем резервное меню актуальным
-renderMenu(menuData);
-})
-.catch(err => {
+//renderMenu(menuData);
+//})
+//.catch(err => {
 
-  console.warn("Google Sheets недоступны, используется резервное меню");
+//  console.warn("Google Sheets недоступны, используется резервное меню");
 
-      menuData = backupMenu;
-      window.menuData = backupMenu;
+    //  menuData = backupMenu;
+    //  window.menuData = backupMenu;
 
-      renderMenu(menuData);
+   //   renderMenu(menuData);
       
- });
+// });
     // ===== РЕНДЕР МЕНЮ =====
 
   function renderMenu(menu) {
