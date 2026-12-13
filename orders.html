@@ -173,27 +173,47 @@ function sortTable(field) {
   renderTable(sorted);
 }
 
-// 🌐 Загрузка данных
-fetch("https://my-worker.andreyodr33.workers.dev/get-orders", {
-  headers: {
-    "Authorization": "Bearer 12345"
+async function loadOrders() {
+
+try {
+
+const response = await fetch(
+  "https://my-worker.andreyodr33.workers.dev/get-orders",
+  {
+    headers: {
+      "Authorization": "Bearer 12345"
+    },
+    cache: "no-store"
   }
-})
-.then(r => r.json())
-.then(data => {
+);
 
-  currentData = data.map(o => {
-    const parsed = parseOrder(o.text);
-    return { id: o.id, ...parsed };
-  });
+if (!response.ok) {
+  throw new Error("Ошибка загрузки заказов");
+}
 
-  // 👉 авто-сортировка при загрузке (новые сверху)
-  currentData.sort((a, b) => b.id - a.id);
+const data = await response.json();
 
-  renderTable(currentData);
-
+currentData = data.map(o => {
+  const parsed = parseOrder(o.text);
+  return { id: o.id, ...parsed };
 });
 
+// Новые заказы сверху
+currentData.sort((a, b) => b.id - a.id);
+
+renderTable(currentData);
+} catch (error) {
+
+console.warn("Не удалось обновить заказы:", error);
+}
+
+}
+
+// Первая загрузка при открытии страницы
+loadOrders();
+
+// Автоматическое обновление каждые 5 секунд
+setInterval(loadOrders, 5000);
 </script>
 <script>
 function archiveAndClear() {
