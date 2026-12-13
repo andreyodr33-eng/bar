@@ -1,4 +1,4 @@
-const CACHE_NAME = "bar-pwa-v11";
+const CACHE_NAME = "bar-pwa-v12";
 
 // Основные файлы приложения
 const APP_FILES = [
@@ -81,7 +81,58 @@ if (
   event.respondWith(fetch(request, { cache: "no-store" }));
   return;
 }
+// Google Sheets: сначала сеть, затем кэш
+if (url.hostname === "opensheet.elk.sh") {
 
+event.respondWith((async () => {
+
+const cache = await caches.open(CACHE_NAME);
+
+try {
+
+  // Всегда пытаемся получить свежие данные
+  const response = await fetch(request, {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error("Ошибка загрузки меню");
+  }
+
+  // Проверяем корректность полученных данных
+  const data = await response.clone().json();
+
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error("Некорректное меню");
+  }
+
+  // Сохраняем только корректное меню
+  await cache.put(request, response.clone());
+
+  return response;
+
+} catch (error) {
+
+  console.warn("Сеть недоступна, используем кэш меню");
+
+  // Возвращаем последнее сохранённое меню
+  const saved = await cache.match(request);
+
+  if (saved) {
+    return saved;
+  }
+
+  // Если кэша нет, сообщаем об ошибке
+  return new Response("", {
+    status: 503,
+    statusText: "Меню недоступно"
+  });
+
+}
+})());
+
+return;
+}
 // Запросы к Cloudflare Worker не кэшируем
 if (url.hostname === "my-worker.andreyodr33.workers.dev") {
   event.respondWith(fetch(request, { cache: "no-store" }));
