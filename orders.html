@@ -116,26 +116,26 @@ const lines = itemsText.split("\n").filter(Boolean);
 const grouped = {};
 
 lines.forEach(line => {
-let item = line.trim();
 
-const typeMatch = item.match(/^(Delivery|Takeaway|Dine-in)\s+/i);
-const type = typeMatch ? typeMatch[1] : "";
+const match = line.trim().match(
+  /^(?:🚴\s*)?(Delivery|Takeaway|Dine-in)\s+(.+?)\s+€\s*(\d+(?:[.,]\d{1,2})?)$/i
+);
 
-if (typeMatch) {
-  item = item.substring(typeMatch[0].length);
-}
+if (!match) return;
 
-const priceMatch = item.match(/€\s*\d+(?:[.,]\d{1,2})?$/);
-const price = priceMatch ? priceMatch[0] : "";
-
-const dish = priceMatch
-  ? item.slice(0, priceMatch.index).trim()
-  : item;
+const type = match[1];
+const dish = match[2].trim();
+const price = Number(match[3].replace(",", "."));
 
 const key = `${type}|${dish}|${price}`;
 
 if (!grouped[key]) {
-  grouped[key] = { type, dish, qty: 0, price };
+  grouped[key] = {
+    type,
+    dish,
+    qty: 0,
+    price: price.toFixed(2)
+  };
 }
 
 grouped[key].qty++;
@@ -153,38 +153,41 @@ time: extract("Time")
 
 // 📊 Отрисовка таблицы
 function renderTable(data) {
+
 const tbody = document.getElementById('orders');
 tbody.innerHTML = "";
 
 data.forEach(o => {
-const count = o.items.length || 1;
+const count = Math.max(o.items.length, 1);
+
+if (count === 0) return;
 
 o.items.forEach((item, index) => {
 
   const row = document.createElement('tr');
 
-  if (index === 0) {
-    row.innerHTML = `
-      <td rowspan="￼{o.id}</td>
-      <td>${item.type}</td>
-      <td>${item.dish}</td>
-      <td>${item.qty}</td>
-      <td>${item.price}</td>
-      <td rowspan="￼{o.name}</td>
-      <td rowspan="￼{o.phone}</td>
-      <td rowspan="￼{o.address}</td>
-      <td rowspan="￼{o.time}</td>
-    `;
-  } else {
-    row.innerHTML = `
-      <td>${item.type}</td>
-      <td>${item.dish}</td>
-      <td>${item.qty}</td>
-      <td>${item.price}</td>
-    `;
-  }
+  const common = index === 0 ? `
+    <td rowspan="￼{o.id}</td>
+  ` : "";
+
+  const customer = index === 0 ? `
+    <td rowspan="￼{o.name}</td>
+    <td rowspan="￼{o.phone}</td>
+    <td rowspan="￼{o.address}</td>
+    <td rowspan="￼{o.time}</td>
+  ` : "";
+
+  row.innerHTML = `
+    ${common}
+    <td>${item.type}</td>
+    <td>${item.dish}</td>
+    <td>${item.qty}</td>
+    <td>€${item.price}</td>
+    ${customer}
+  `;
 
   tbody.appendChild(row);
+
 });
 });
 }
