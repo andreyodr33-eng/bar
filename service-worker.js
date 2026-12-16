@@ -138,35 +138,12 @@ return;
  // event.respondWith(fetch(request, { cache: "no-store" }));
  // return;
 //}
-// Запросы к Cloudflare Worker
-if (url.hostname === "my-worker.andreyodr33.workers.dev") {
 
-event.respondWith((async () => {
-
-try {
-  const response = await fetch(request, {
-    cache: "no-store"
-  });
-
-  return response;
-
-} catch (error) {
-
-  return new Response(
-    "Ошибка обращения к Cloudflare: " + error.message,
-    {
-      status: 503,
-      headers: {
-        "Content-Type": "text/plain"
-      }
-    }
-  );
-
-}
-})());
-
-return;
-}
+    
+    
+      
+      
+      
 event.respondWith((async () => {
 
 const cache = await caches.open(CACHE_NAME);
