@@ -84,7 +84,10 @@
     <tr>
       <th onclick="sortTable('id')">ID</th>
       
-      <th onclick="sortTable('items')">Items</th>
+      <th onclick="sortTable('type')">Type</th>
+      <th onclick="sortTable('dish')">Dish</th>
+      <th onclick="sortTable('qty')">Qty</th>
+      <th onclick="sortTable('price')">Price</th>
       <th onclick="sortTable('name')">Name</th>
       <th onclick="sortTable('phone')">Phone</th>
       <th onclick="sortTable('address')">Address</th>
@@ -100,59 +103,88 @@ let currentData = [];
 // 🔍 Разбор текста заказа
 function parseOrder(text) {
 
-  function extract(label) {
-    const match = text.match(new RegExp(label + ":\\s*([^\\n]+)"));
-    let value = match ? match[1].trim() : "";
-
-    // ❗ фильтр мусора
-    if (
-      !value ||
-      value === label ||
-      value.includes ("Name") ||
-      value.includes ("Phone") ||
-      value.includes ("Address") ||
-      value.includes ("Table") 
-  ) {
-      return "";
-    }
-
-    return value;
-  }
-
-  return {
-    type: (text.match(/\[(.*?)\]/) || [])[1] || "",
-
-    items: (text.split("Name:")[0] || "")
-      .replace("🛒 ORDER", "")
-      .trim(),
-    
-    name: extract("Name"),
-    phone: extract("Phone"),
-    address: extract("Address"),
-    time: extract("Time")
-  };
+function extract(label) {
+const match = text.match(new RegExp(label + ":\s*([^\n]+)"));
+return match ? match[1].trim() : "";
 }
+
+const itemsText = (text.split("Name:")[0] || "")
+.replace("🛒 ORDER", "")
+.trim();
+
+const lines = itemsText.split("\n").filter(Boolean);
+
+const grouped = {};
+
+lines.forEach(line => {
+let item = line.trim();
+
+const typeMatch = item.match(/^(Delivery|Takeaway|Dine-in)\s+/i);
+const type = typeMatch ? typeMatch[1] : "";
+
+if (typeMatch) {
+  item = item.substring(typeMatch[0].length);
+}
+
+const priceMatch = item.match(/€\s*\d+(?:[.,]\d{1,2})?$/);
+const price = priceMatch ? priceMatch[0] : "";
+
+const dish = priceMatch
+  ? item.slice(0, priceMatch.index).trim()
+  : item;
+
+const key = `${type}|${dish}|${price}`;
+
+if (!grouped[key]) {
+  grouped[key] = { type, dish, qty: 0, price };
+}
+
+grouped[key].qty++;
+});
+
+return {
+items: Object.values(grouped),
+name: extract("Name"),
+phone: extract("Phone"),
+address: extract("Address"),
+time: extract("Time")
+};
+}
+  
 
 // 📊 Отрисовка таблицы
 function renderTable(data) {
-  const tbody = document.getElementById('orders');
-  tbody.innerHTML = "";
+const tbody = document.getElementById('orders');
+tbody.innerHTML = "";
 
-  data.forEach(o => {
-    const row = document.createElement('tr');
+data.forEach(o => {
 
-    row.innerHTML = `
-      <td>${o.id}</td>
-      
-      <td>${o.items}</td>
-      <td>${o.name}</td>
-      <td>${o.phone}</td>
-      <td>${o.address}</td>
-      <td>${o.time}</td>
-    `;
+const itemRows = o.items.map(item => `
+  <tr>
+    <td>${item.type}</td>
+    <td>${item.dish}</td>
+    <td>${item.qty}</td>
+    <td>${item.price}</td>
+  </tr>
+`).join("");
 
-    tbody.appendChild(row);
-  });
+const row = document.createElement('tr');
+
+row.innerHTML = `
+  <td>${o.id}</td>
+  <td colspan="4">
+    <table width="100%" style="border-collapse:collapse">
+      ${itemRows}
+    </table>
+  </td>
+  <td>${o.name}</td>
+  <td>${o.phone}</td>
+  <td>${o.address}</td>
+  <td>${o.time}</td>
+`;
+
+tbody.appendChild(row);
+});
 }
 
 // 🔃 Сортировка
