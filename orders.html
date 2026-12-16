@@ -175,8 +175,6 @@ function sortTable(field) {
 
 async function loadOrders() {
 
-alert("1. Функция запущена");
-
 try {
 
 const response = await fetch(
@@ -189,27 +187,27 @@ const response = await fetch(
   }
 );
 
-alert("2. Ответ сервера: " + response.status);
+if (!response.ok) {
+  throw new Error("Ошибка загрузки заказов");
+}
 
 const data = await response.json();
-
-alert("3. Получено заказов: " + data.length);
 
 currentData = data.map(o => {
   const parsed = parseOrder(o.text);
   return { id: o.id, ...parsed };
 });
 
+// Новые заказы сверху
 currentData.sort((a, b) => b.id - a.id);
 
 renderTable(currentData);
+ 
 } catch (error) {
-
-alert("ОШИБКА: " + error.message);
-}
+console.warn("Не удалось обновить заказы:", error);
 }
 
-
+}
 // Первая загрузка при открытии страницы
 loadOrders();
 
