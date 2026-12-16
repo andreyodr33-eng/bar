@@ -194,11 +194,7 @@ o.items.forEach((item, index) => {
 });
 }
 
-  
-
-
-
-// 🔃 Сортировка
+  // 🔃 Сортировка
 function sortTable(field) {
 
   let sorted = [...currentData];
@@ -260,29 +256,59 @@ loadOrders();
 <script>
 function archiveAndClear() {
 
-  if (!confirm("Архивировать и очистить заказы?")) return;
+if (!confirm("Архивировать и очистить заказы?")) return;
 
-  let csv = "ID,Items,Name,Phone,Address,Time\n";
+let csv = "ID,Type,Dish,Qty,Price,Name,Phone,Address,Time\n";
 
-  currentData.forEach(o => {
-    csv += `${o.id},${o.items},${o.name},${o.phone},${o.address},${o.time}\n`;
-  });
-
-  const blob = new Blob([csv], { type: "text/csv" });
-  const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `orders_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-
-  URL.revokeObjectURL(url);
-
-  currentData = [];
-  renderTable([]);
-
-  alert("Архив сохранён и таблица очищена");
+// Экранирование значений для CSV
+function csvCell(value) {
+const text = String(value ?? "");
+return `"${text.replace(/"/g, '""')}"`;
 }
+
+currentData.forEach(o => {
+
+o.items.forEach((item, index) => {
+
+  const row = [
+    index === 0 ? o.id : "",
+    item.type,
+    item.dish,
+    item.qty,
+    item.price,
+    index === 0 ? o.name : "",
+    index === 0 ? o.phone : "",
+    index === 0 ? o.address : "",
+    index === 0 ? o.time : ""
+  ];
+
+  csv += row.map(csvCell).join(",") + "\n";
+
+});
+});
+
+// BOM для правильного отображения кириллицы в Excel
+const blob = new Blob(["\uFEFF" + csv], {
+type: "text/csv;charset=utf-8;"
+});
+
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement("a");
+a.href = url;
+a.download = `orders_${new Date().toISOString().slice(0,10)}.csv`;
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+currentData = [];
+renderTable([]);
+
+alert("Архив сохранён и таблица очищена");
+}
+
+  
 </script>
 <script>
 function clearOrders() {
