@@ -256,7 +256,7 @@ loadOrders();
 <script>
 function archiveAndClear() {
 
-if (!confirm("Архивировать и очистить заказы?")) return;
+if (!confirm("Архивировать заказы?")) return;
 
 let csv = "ID,Type,Dish,Qty,Price,Name,Phone,Address,Time\n";
 
@@ -305,7 +305,7 @@ URL.revokeObjectURL(url);
 currentData = [];
 renderTable([]);
 
-alert("Архив сохранён и таблица очищена");
+alert("Архив сохранён");
 }
 
   
