@@ -1,4 +1,4 @@
-const CACHE_NAME = "bar-pwa-v12";
+const CACHE_NAME = "bar-pwa-v13";
 
 // Основные файлы приложения
 const APP_FILES = [
@@ -134,11 +134,39 @@ try {
 return;
 }
 // Запросы к Cloudflare Worker не кэшируем
+//if (url.hostname === "my-worker.andreyodr33.workers.dev") {
+ // event.respondWith(fetch(request, { cache: "no-store" }));
+ // return;
+//}
+// Запросы к Cloudflare Worker
 if (url.hostname === "my-worker.andreyodr33.workers.dev") {
-  event.respondWith(fetch(request, { cache: "no-store" }));
-  return;
-}
 
+event.respondWith((async () => {
+
+try {
+  const response = await fetch(request, {
+    cache: "no-store"
+  });
+
+  return response;
+
+} catch (error) {
+
+  return new Response(
+    "Ошибка обращения к Cloudflare: " + error.message,
+    {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain"
+      }
+    }
+  );
+
+}
+})());
+
+return;
+}
 event.respondWith((async () => {
 
 const cache = await caches.open(CACHE_NAME);
