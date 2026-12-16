@@ -133,21 +133,11 @@ try {
 
 return;
 }
-// Запросы к Cloudflare Worker не кэшируем
-//if (url.hostname === "my-worker.andreyodr33.workers.dev") {
- // event.respondWith(fetch(request, { cache: "no-store" }));
- // return;
-//}
-  
+
 // Cloudflare Worker — пропускаем запрос напрямую браузеру
 if (url.hostname === "my-worker.andreyodr33.workers.dev") {
   return;
 }
-    
-    
-      
-      
-      
 event.respondWith((async () => {
 
 const cache = await caches.open(CACHE_NAME);
