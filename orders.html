@@ -83,7 +83,7 @@
   <thead>
     <tr>
       <th onclick="sortTable('id')">ID</th>
-      <th onclick="sortTable('type')">Type</th>
+      
       <th onclick="sortTable('items')">Items</th>
       <th onclick="sortTable('name')">Name</th>
       <th onclick="sortTable('phone')">Phone</th>
@@ -143,7 +143,7 @@ function renderTable(data) {
 
     row.innerHTML = `
       <td>${o.id}</td>
-      <td>${o.type}</td>
+      
       <td>${o.items}</td>
       <td>${o.name}</td>
       <td>${o.phone}</td>
@@ -219,10 +219,10 @@ function archiveAndClear() {
 
   if (!confirm("Архивировать и очистить заказы?")) return;
 
-  let csv = "ID,Type,Items,Name,Phone,Address,Time\n";
+  let csv = "ID,Items,Name,Phone,Address,Time\n";
 
   currentData.forEach(o => {
-    csv += `${o.id},${o.type},${o.items},${o.name},${o.phone},${o.address},${o.time}\n`;
+    csv += `${o.id},${o.items},${o.name},${o.phone},${o.address},${o.time}\n`;
   });
 
   const blob = new Blob([csv], { type: "text/csv" });
