@@ -1,4 +1,4 @@
-const CACHE_NAME = "bar-pwa-v13";
+const CACHE_NAME = "bar-pwa-v14";
 
 // Основные файлы приложения
 const APP_FILES = [
@@ -138,7 +138,11 @@ return;
  // event.respondWith(fetch(request, { cache: "no-store" }));
  // return;
 //}
-
+  
+// Cloudflare Worker — пропускаем запрос напрямую браузеру
+if (url.hostname === "my-worker.andreyodr33.workers.dev") {
+  return;
+}
     
     
       
