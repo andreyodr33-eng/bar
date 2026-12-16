@@ -83,7 +83,6 @@
   <thead>
     <tr>
       <th onclick="sortTable('id')">ID</th>
-      
       <th onclick="sortTable('type')">Type</th>
       <th onclick="sortTable('dish')">Dish</th>
       <th onclick="sortTable('qty')">Qty</th>
@@ -158,34 +157,39 @@ const tbody = document.getElementById('orders');
 tbody.innerHTML = "";
 
 data.forEach(o => {
+const count = o.items.length || 1;
 
-const itemRows = o.items.map(item => `
-  <tr>
-    <td>${item.type}</td>
-    <td>${item.dish}</td>
-    <td>${item.qty}</td>
-    <td>${item.price}</td>
-  </tr>
-`).join("");
+o.items.forEach((item, index) => {
 
-const row = document.createElement('tr');
+  const row = document.createElement('tr');
 
-row.innerHTML = `
-  <td>${o.id}</td>
-  <td colspan="4">
-    <table width="100%" style="border-collapse:collapse">
-      ${itemRows}
-    </table>
-  </td>
-  <td>${o.name}</td>
-  <td>${o.phone}</td>
-  <td>${o.address}</td>
-  <td>${o.time}</td>
-`;
+  if (index === 0) {
+    row.innerHTML = `
+      <td rowspan="￼{o.id}</td>
+      <td>${item.type}</td>
+      <td>${item.dish}</td>
+      <td>${item.qty}</td>
+      <td>${item.price}</td>
+      <td rowspan="￼{o.name}</td>
+      <td rowspan="￼{o.phone}</td>
+      <td rowspan="￼{o.address}</td>
+      <td rowspan="￼{o.time}</td>
+    `;
+  } else {
+    row.innerHTML = `
+      <td>${item.type}</td>
+      <td>${item.dish}</td>
+      <td>${item.qty}</td>
+      <td>${item.price}</td>
+    `;
+  }
 
-tbody.appendChild(row);
+  tbody.appendChild(row);
+});
 });
 }
+
+
 
 // 🔃 Сортировка
 function sortTable(field) {
